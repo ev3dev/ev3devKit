@@ -317,6 +317,9 @@ namespace Ev3devKit.Ui {
             if (child.vertical_align != WidgetAlign.FILL)
                 height = int.min (height, child.get_preferred_height_for_width (width));
             switch (child.horizontal_align) {
+            case WidgetAlign.FILL:
+                // No need to compute alignment for fill
+                break;
             case WidgetAlign.START:
                 x2 = x1 + width - 1;
                 break;
@@ -329,6 +332,9 @@ namespace Ev3devKit.Ui {
                 break;
             }
             switch (child.vertical_align) {
+            case WidgetAlign.FILL:
+                // No need to compute alignment for fill
+                break;
             case WidgetAlign.START:
                 y2 = y1 + height - 1;
                 break;

@@ -202,6 +202,11 @@ namespace Ev3devKit.Ui {
             unowned SList<string> lines = get_lines_for_width (content_bounds.width);
             int y = 0;
             switch (text_vertical_align) {
+            case TextVAlign.BASELINE:
+                // Estimate the baseline to match GRX-2 font.baseline with GRX-3
+                var approx_baseline = font.get_char_height('H');
+                y = content_bounds.y2 - (font.height - approx_baseline);
+                break;
             case TextVAlign.TOP:
                 y = content_bounds.y1;
                 break;
