@@ -630,7 +630,8 @@ namespace Ev3devKit.Ui {
                 return;
             }
             // if next focus was not specified, make an educated guess by
-            // comparing the distance between the centers of widgets. Widgets
+            // comparing the distance in the focus direction. The distance across
+            // it only decides between widgets that are equally far away. Widgets
             // that are inline with each other are preferred. By "inline" we
             // mean that if the currently focused widget were expanded
             // infinitely either vertically or horizontally depending on the
@@ -645,7 +646,7 @@ namespace Ev3devKit.Ui {
             // are using uint.MAX / 4 here, that means the total height or width
             // including scroll areas cannot exceed that number or unexpected
             // behavior will occur.
-            uint best_distance = uint.MAX;
+            uint64 best_distance = uint64.MAX;
             window.do_recursive_children ((widget) => {
                 if (widget == this || !widget.can_focus) {
                     return null;
@@ -670,33 +671,38 @@ namespace Ev3devKit.Ui {
                     if (widget.border_bounds.y1 >= border_bounds.y1)
                         widget_distance_y = uint.MAX / 4 - widget_distance_y;
                     if (widget.border_bounds.x1 > border_bounds.x2 || widget.border_bounds.x2 < border_bounds.x1)
-                        widget_distance_x += uint.MAX / 2;
+                        widget_distance_y += uint.MAX / 2;
                     break;
                 case FocusDirection.DOWN:
                     widget_distance_y = (widget.border_bounds.y1 - border_bounds.y2).abs ();
                     if (widget.border_bounds.y2 <= border_bounds.y2)
                         widget_distance_y = uint.MAX / 4 - widget_distance_y;
                     if (widget.border_bounds.x1 > border_bounds.x2 || widget.border_bounds.x2 < border_bounds.x1)
-                        widget_distance_x += uint.MAX / 2;
+                        widget_distance_y += uint.MAX / 2;
                     break;
                 case FocusDirection.LEFT:
                     widget_distance_x = (widget.border_bounds.x2 - border_bounds.x1).abs ();
                     if (widget.border_bounds.x1 >= border_bounds.x1)
                         widget_distance_x = uint.MAX / 4 - widget_distance_x;
                     if (widget.border_bounds.y1 > border_bounds.y2 || widget.border_bounds.y2 < border_bounds.y1)
-                        widget_distance_y += uint.MAX / 2;
+                        widget_distance_x += uint.MAX / 2;
                     break;
                 case FocusDirection.RIGHT:
                     widget_distance_x = (widget.border_bounds.x1 - border_bounds.x2).abs ();
                     if (widget.border_bounds.x2 <= border_bounds.x2)
                         widget_distance_x = uint.MAX / 4 - widget_distance_x;
                     if (widget.border_bounds.y1 > border_bounds.y2 || widget.border_bounds.y2 < border_bounds.y1)
-                        widget_distance_y += uint.MAX / 2;
+                        widget_distance_x += uint.MAX / 2;
                     break;
                 }
-                if ((widget_distance_x + widget_distance_y) < best_distance) {
+                uint64 distance;
+                if (direction == FocusDirection.UP || direction == FocusDirection.DOWN)
+                    distance = ((uint64)widget_distance_y << 32) + widget_distance_x;
+                else
+                    distance = ((uint64)widget_distance_x << 32) + widget_distance_y;
+                if (distance < best_distance) {
                     best = widget;
-                    best_distance = widget_distance_x + widget_distance_y;
+                    best_distance = distance;
                 }
                 return null;
             });
