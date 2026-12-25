@@ -1,3 +1,10 @@
+ev3devkit (0.6.2) UNRELEASED; urgency=medium
+
+  * Screen: fix memory error when closing a window that is not referenced
+    anywhere else.
+
+ -- David Lechner <david@lechnology.com>  Fri, 25 Dec 2026 12:33:23 -0600
+
 ev3devkit (0.6.1) trixie; urgency=medium
 
   [ Project516 ]
