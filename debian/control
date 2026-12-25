@@ -20,6 +20,7 @@ Vcs-Browser: https://github.com/ev3dev/ev3devKit
 Package: libev3devkit-0.5-0
 Section: libs
 Architecture: any
+Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}, ev3devkit-data (= ${source:Version}),
     libgrx-3.0-${grx-so-version}-plugin-linuxfb
 Description: Programming toolkit for ev3dev
@@ -31,12 +32,14 @@ Description: Programming toolkit for ev3dev
 Package: gir1.2-ev3devkit-0.5
 Section: introspection
 Architecture: any
+Multi-Arch: same
 Depends: ${gir:Depends}, ${misc:Depends}
 Description: Programming toolkit for ev3dev
  This package contains the GObject Introspection data for ev3devKit.
 
 Package: ev3devkit-data
 Architecture: all
+Multi-Arch: foreign
 Depends: ${misc:Depends}
 Description: Programming toolkit for ev3dev
  This package contains the architecture independent data for ev3devKit.
