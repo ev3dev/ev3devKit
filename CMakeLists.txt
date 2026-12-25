@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project ("ev3devkit" C)
+project ("ev3devkit" VERSION 0.6.1 LANGUAGES C)
 
 include(GNUInstallDirs)
 
@@ -14,7 +14,6 @@ list (APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
 set (DEVICES_DEMO_EXEC_NAME "ev3devKit-devices-demo")
 set (UI_DEMO_EXEC_NAME "ev3devKit-ui-demo")
 set (SOVERSION 0)
-set (VERSION "0.6.0")
 set (GIR_NAME "Ev3devKit")
 set (GIR_VERSION "0.5")
 set (EV3DEVKIT_PACKAGE ${PROJECT_NAME}-${GIR_VERSION})
@@ -188,7 +187,7 @@ set_target_properties(${LIBRARY_NAME} PROPERTIES POSITION_INDEPENDENT_CODE 1)
 add_library(${LIBRARY_NAME}-shared SHARED $<TARGET_OBJECTS:${LIBRARY_NAME}>)
 target_link_libraries(${LIBRARY_NAME}-shared ${DEPS_LIBRARIES} ${GRX3_SHARED_LIB} m)
 set_target_properties(${LIBRARY_NAME}-shared PROPERTIES
-    VERSION "${VERSION}"
+    VERSION "${PROJECT_VERSION}"
     SOVERSION "${SOVERSION}"
     OUTPUT_NAME ${LIBRARY_NAME})
 add_library(${LIBRARY_NAME}-static STATIC $<TARGET_OBJECTS:${LIBRARY_NAME}>)

@@ -23,7 +23,7 @@
 
 [CCode (gir_namespace = "@GIR_NAME@", gir_version = "@GIR_VERSION@")]
 namespace Ev3devKit {
-    const string VERSION = "@VERSION@";
+    const string VERSION = "@PROJECT_VERSION@";
 
     /**
      * The data directory for this library.
