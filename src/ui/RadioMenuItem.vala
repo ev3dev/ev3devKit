@@ -21,6 +21,8 @@
 
 /* RadioMenuItem.vala - Menu items used by Menu widget with radio button */
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Ui {
     /**
      * A menu item that includes a radio button.

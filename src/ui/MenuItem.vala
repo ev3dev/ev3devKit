@@ -21,6 +21,8 @@
 
 /* MenuItem.vala - Base class for menu items used by Menu widget */
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Ui {
     /**
      * Object used by {@link Menu} to represent a menu item.

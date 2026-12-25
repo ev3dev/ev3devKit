@@ -21,6 +21,8 @@
 
 /* Menu.vala - Menu widget */
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Ui {
     /**
      * A scrollable menu widget that displays a list of {@link MenuItem}s.

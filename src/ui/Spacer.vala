@@ -23,6 +23,8 @@
 
 using Grx;
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Ui {
     /**
      * An empty widget that is used to distribute left over space in a container.

@@ -21,6 +21,8 @@
 
 /* CheckboxMenuItem.vala - Menu item used by Menu widget that has a checkbox */
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Ui {
     /**
      * {@link MenuItem} with a checkbox.

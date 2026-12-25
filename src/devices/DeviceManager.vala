@@ -21,6 +21,8 @@
 
 using GUdev;
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Devices {
     /**
      * Used to get instances of Device objects.

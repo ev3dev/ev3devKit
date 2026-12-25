@@ -29,7 +29,7 @@ gi.require_version('GObject', '2.0')
 from gi.repository import GObject
 
 
-class UiDemoWindow(Ev3devKit.UiWindow):
+class UiDemoWindow(Ev3devKit.Window):
     """Used to demonstrate most of the UI components in ev3devKit."""
 
     __gsignals__ = {
@@ -40,38 +40,38 @@ class UiDemoWindow(Ev3devKit.UiWindow):
     def __init__(self):
         """Creates a new instance of a demo window."""
 
-        Ev3devKit.UiWindow.__init__(self)
+        Ev3devKit.Window.__init__(self)
 
-        menu = Ev3devKit.UiMenu.new()
+        menu = Ev3devKit.Menu.new()
         menu.set_padding_right(10)
         menu.set_padding_left(10)
         self.add(menu)
 
-        icon_menu_item = Ev3devKit.UiMenuItem.with_right_arrow("Icon")
+        icon_menu_item = Ev3devKit.MenuItem.with_right_arrow("Icon")
         icon_menu_item.get_button().connect('pressed', self.on_icon_menu_item_pressed)
         menu.add_menu_item(icon_menu_item)
 
-        input_dialog_menu_item = Ev3devKit.UiMenuItem.new("InputDialog...")
+        input_dialog_menu_item = Ev3devKit.MenuItem.new("InputDialog...")
         input_dialog_menu_item.get_button().connect('pressed', self.on_input_dialog_menu_item_pressed)
         menu.add_menu_item(input_dialog_menu_item)
 
-        message_dialog_menu_item = Ev3devKit.UiMenuItem.new("MessageDialog...")
+        message_dialog_menu_item = Ev3devKit.MenuItem.new("MessageDialog...")
         message_dialog_menu_item.get_button().connect('pressed', self.on_message_dialog_menu_item_pressed)
         menu.add_menu_item(message_dialog_menu_item)
 
-        stack_menu_item = Ev3devKit.UiMenuItem.with_right_arrow("Stack")
+        stack_menu_item = Ev3devKit.MenuItem.with_right_arrow("Stack")
         stack_menu_item.get_button().connect('pressed', self.on_stack_menu_item_pressed)
         menu.add_menu_item(stack_menu_item)
 
-        status_bar_menu_item = Ev3devKit.UiMenuItem.with_right_arrow("StatusBar")
+        status_bar_menu_item = Ev3devKit.MenuItem.with_right_arrow("StatusBar")
         status_bar_menu_item.get_button().connect('pressed', self.on_status_bar_menu_item_pressed)
         menu.add_menu_item(status_bar_menu_item)
 
-        dialog_menu_item = Ev3devKit.UiMenuItem.with_right_arrow("Dialog...")
+        dialog_menu_item = Ev3devKit.MenuItem.with_right_arrow("Dialog...")
         dialog_menu_item.get_button().connect('pressed', self.on_dialog_menu_item_pressed)
         menu.add_menu_item(dialog_menu_item)
 
-        quit_menu_item = Ev3devKit.UiMenuItem.new("Quit")
+        quit_menu_item = Ev3devKit.MenuItem.new("Quit")
         quit_menu_item.get_button().connect('pressed', self.quit)
         menu.add_menu_item(quit_menu_item)
 
@@ -89,19 +89,19 @@ class UiDemoWindow(Ev3devKit.UiWindow):
         self.emit('quit')
 
     def on_icon_menu_item_pressed(self, button):
-        window = Ev3devKit.UiWindow.new()
+        window = Ev3devKit.Window.new()
 
-        vbox = Ev3devKit.UiBox.vertical()
+        vbox = Ev3devKit.Box.vertical()
         vbox.set_margin(6)
         window.add(vbox)
 
         # TODO: figure out a way to introspect enum values
         # Need some way to cast GObject.TypeClass to GObject.EnumClass
-        # type_class = GObject.type_class_ref(Ev3devKit.UiIcon)
+        # type_class = GObject.type_class_ref(Ev3devKit.Icon)
         # for value in enum_class:
         for stock_icon in range(0, 9):
             try:
-                icon = Ev3devKit.UiIcon.from_stock(stock_icon)
+                icon = Ev3devKit.Icon.from_stock(stock_icon)
                 vbox.add(icon)
             except Exception as e:
                 print(e)
@@ -109,54 +109,54 @@ class UiDemoWindow(Ev3devKit.UiWindow):
         window.show()
 
     def on_input_dialog_menu_item_pressed(self, button):
-        input_dialog = Ev3devKit.UiInputDialog.new("How much is 1+1?", "3")
+        input_dialog = Ev3devKit.InputDialog.new("How much is 1+1?", "3")
         def on_input_dialog_responded(dialog, accepted):
             if not accepted:
                 return
             if dialog.get_text_value() == '2':
-                response_dialog = Ev3devKit.UiMessageDialog.new("Correct!", "yes, 1+1 == 2.")
+                response_dialog = Ev3devKit.MessageDialog.new("Correct!", "yes, 1+1 == 2.")
             else:
-                response_dialog = Ev3devKit.UiMessageDialog.new("Seriously?", "nope, 1+1 == 2.")
+                response_dialog = Ev3devKit.MessageDialog.new("Seriously?", "nope, 1+1 == 2.")
             response_dialog.show()
         input_dialog.connect('responded', on_input_dialog_responded)
 
         input_dialog.show()
 
     def on_message_dialog_menu_item_pressed(self, button):
-        dialog = Ev3devKit.UiMessageDialog.new("Message!", "This is the message text." \
+        dialog = Ev3devKit.MessageDialog.new("Message!", "This is the message text." \
             + " It is really long so that we can test out the scroll feature" \
             + " of the MessageDialog. I really don't know what else to say" \
             + " about it.")
         dialog.show()
 
     def on_stack_menu_item_pressed(self, button):
-        window = Ev3devKit.UiWindow.new()
+        window = Ev3devKit.Window.new()
 
-        stack = Ev3devKit.UiStack.new()
+        stack = Ev3devKit.Stack.new()
         window.add(stack)
 
-        child1_box = Ev3devKit.UiBox.vertical()
+        child1_box = Ev3devKit.Box.vertical()
         child1_box.set_can_focus(True)
         stack.add(child1_box)
-        child1_label = Ev3devKit.UiLabel.new("First Child")
+        child1_label = Ev3devKit.Label.new("First Child")
         child1_box.add(child1_label)
-        child1_message = Ev3devKit.UiLabel.new("Use < > arrow keys.")
+        child1_message = Ev3devKit.Label.new("Use < > arrow keys.")
         child1_box.add(child1_message)
 
-        child2_box = Ev3devKit.UiBox.vertical()
+        child2_box = Ev3devKit.Box.vertical()
         child2_box.set_can_focus(True)
         stack.add(child2_box)
-        child2_label = Ev3devKit.UiLabel.new("Second Child")
+        child2_label = Ev3devKit.Label.new("Second Child")
         child2_box.add(child2_label)
-        child2_message = Ev3devKit.UiLabel.new("Use < > arrow keys.")
+        child2_message = Ev3devKit.Label.new("Use < > arrow keys.")
         child2_box.add(child2_message)
 
-        child3_box = Ev3devKit.UiBox.vertical()
+        child3_box = Ev3devKit.Box.vertical()
         child3_box.set_can_focus(True)
         stack.add(child3_box)
-        child3_label = Ev3devKit.UiLabel.new("Last Child")
+        child3_label = Ev3devKit.Label.new("Last Child")
         child3_box.add(child3_label)
-        child3_message = Ev3devKit.UiLabel.new("Use < > arrow keys.")
+        child3_message = Ev3devKit.Label.new("Use < > arrow keys.")
         child3_box.add(child3_message)
 
         def child1_key_pressed_handler(widget, key_code):
@@ -215,20 +215,20 @@ class UiDemoWindow(Ev3devKit.UiWindow):
         window.show()
 
     def on_status_bar_menu_item_pressed(self, button):
-        window = Ev3devKit.UiWindow.new()
+        window = Ev3devKit.Window.new()
 
-        vbox = Ev3devKit.UiBox.vertical()
+        vbox = Ev3devKit.Box.vertical()
         vbox.set_padding(6)
         window.add(vbox)
 
-        hbox = Ev3devKit.UiBox.horizontal()
+        hbox = Ev3devKit.Box.horizontal()
         hbox.set_spacing(6)
         vbox.add (hbox)
 
-        label = Ev3devKit.UiLabel.new("Status bar visible")
+        label = Ev3devKit.Label.new("Status bar visible")
         hbox.add(label)
 
-        visible_checkbox = Ev3devKit.UiCheckButton.checkbox()
+        visible_checkbox = Ev3devKit.CheckButton.checkbox()
         visible_checkbox.set_checked(self.get_screen().get_status_bar().get_visible())
         def on_checked_changed(checkbox, pspec):
             checkbox.get_window().get_screen().get_status_bar().set_visible(checkbox.get_checked())
@@ -238,15 +238,15 @@ class UiDemoWindow(Ev3devKit.UiWindow):
         window.show()
 
     def on_dialog_menu_item_pressed(self, button):
-        dialog = Ev3devKit.UiDialog.new()
+        dialog = Ev3devKit.Dialog.new()
 
-        message_label = Ev3devKit.UiLabel.new("This is a dialog.")
+        message_label = Ev3devKit.Label.new("This is a dialog.")
         message_label.set_margin(4)
 
-        ok_button = Ev3devKit.UiButton.new()
-        ok_button.set_horizontal_align(Ev3devKit.UiWidgetAlign.CENTER)
-        ok_button.set_vertical_align(Ev3devKit.UiWidgetAlign.END)
-        ok_label = Ev3devKit.UiLabel.new("OK")
+        ok_button = Ev3devKit.Button.new()
+        ok_button.set_horizontal_align(Ev3devKit.WidgetAlign.CENTER)
+        ok_button.set_vertical_align(Ev3devKit.WidgetAlign.END)
+        ok_label = Ev3devKit.Label.new("OK")
         ok_button.add(ok_label)
 
         # pressing the button closes the dialog
@@ -259,7 +259,7 @@ class UiDemoWindow(Ev3devKit.UiWindow):
         def on_dialog_closed(dialog):
             ok_button.disconnect(handler_id)
         dialog.connect('closed', on_dialog_closed)
-        vbox = Ev3devKit.UiBox.vertical()
+        vbox = Ev3devKit.Box.vertical()
         vbox.set_padding_top(2)
         vbox.set_padding_bottom(6)
         vbox.set_spacing(2)

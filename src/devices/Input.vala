@@ -22,6 +22,8 @@
 using Linux;
 using Linux.Input;
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Devices {
     /**
      * Capabilities of an input device.
@@ -85,20 +87,7 @@ namespace Ev3devKit.Devices {
         /**
          * Force feedback status events.
          */
-        FORCE_FEEDBACK_STATUS = 1 << EV_FF_STATUS;
-
-        /**
-         * Workaround for valac bug.
-         *
-         * This method exists to force <linux/input.h> to be included in the
-         * generated ev3devKit.h file. The compiler includes the initializers
-         * (i.e. 1 << EV_KEY) so linux/input.h must be included.
-         *
-         * This method does not do anything useful.
-         *
-         * @return ``null``
-         */
-        public Event? do_not_call_this_method () { return null; }
+        FORCE_FEEDBACK_STATUS = 1 << EV_FF_STATUS
     }
 
     /**

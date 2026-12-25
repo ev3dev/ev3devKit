@@ -23,6 +23,8 @@
 
 using Grx;
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Ui {
     /**
      * Top level widget for displaying other widgets on the {@link Screen}.

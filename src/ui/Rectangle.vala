@@ -21,6 +21,8 @@
 
 /* Rectangle.vala - Struct for rectangles */
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Ui {
     /**
      * The bounds of a rectangle.

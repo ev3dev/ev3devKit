@@ -20,6 +20,8 @@
  * MA 02110-1301, USA.
  */
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Devices {
     /**
      * Represents a hobby type servo motor.

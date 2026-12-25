@@ -23,6 +23,8 @@
 
 using Grx;
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Ui {
     /**
      * A container widget that only displays one child at a time.

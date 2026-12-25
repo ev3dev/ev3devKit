@@ -26,6 +26,8 @@ using Grx;
 /**
  * Namespace for getting common fonts.
  */
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Ui.Fonts {
     Font default_font;
     Font small_font;

@@ -63,7 +63,6 @@ libev3devkit-0.5.so.0 libev3devkit-0.5-0 #MINVER#
  ev3dev_kit_devices_device_try_write_string@Base 0.5.0
  ev3dev_kit_devices_device_write_int@Base 0.5.0
  ev3dev_kit_devices_device_write_string@Base 0.5.0
- ev3dev_kit_devices_input_capability_do_not_call_this_method@Base 0.5.0
  ev3dev_kit_devices_input_capability_get_type@Base 0.5.0
  ev3dev_kit_devices_input_construct@Base 0.5.0
  ev3dev_kit_devices_input_do_bell@Base 0.5.0

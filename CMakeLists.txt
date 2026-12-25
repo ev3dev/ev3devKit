@@ -147,6 +147,7 @@ CUSTOM_VAPIS
     bindings/glib-extra.vapi
 OPTIONS
     --target-glib=${TARGET_GLIB}
+    --shared-library=lib${LIBRARY_NAME}.so.${SOVERSION}
     ${GRX3_VAPIDIR_OPTION}
     ${GRX3_GIRDIR_OPTION}
 GENERATE_VAPI
@@ -154,27 +155,7 @@ GENERATE_VAPI
 GENERATE_HEADER
     ${EV3DEVKIT_PACKAGE}
 GENERATE_GIR
-    ${GIR_NAME}-buggy-${GIR_VERSION}
-)
-
-# Work around bug in valac where .gir is missing the "shared-library" attribute
-# in the namespace node. This is needed by dh_girepository to generate the
-# {shlibs:Depends} variable.
-
-add_custom_command (
-    OUTPUT
-        "${CMAKE_CURRENT_BINARY_DIR}/${GIR_NAME}-${GIR_VERSION}.gir"
-    COMMAND
-        "${CMAKE_CURRENT_SOURCE_DIR}/fix-gir.sh"
-    ARGS
-        "$<TARGET_SONAME_FILE_NAME:${LIBRARY_NAME}-shared>"
-        "${CMAKE_CURRENT_BINARY_DIR}/${GIR_NAME}-buggy-${GIR_VERSION}.gir"
-        "${CMAKE_CURRENT_BINARY_DIR}/${GIR_NAME}-${GIR_VERSION}.gir"
-    DEPENDS
-        "${CMAKE_CURRENT_SOURCE_DIR}/fix-gir.sh"
-        "${CMAKE_CURRENT_BINARY_DIR}/${GIR_NAME}-buggy-${GIR_VERSION}.gir"
-    COMMENT
-        "Fixing ${CMAKE_CURRENT_BINARY_DIR}/${GIR_NAME}-buggy-${GIR_VERSION}.gir"
+    ${GIR_NAME}-${GIR_VERSION}
 )
 
 add_custom_command (
@@ -200,8 +181,6 @@ add_custom_target ("${LIBRARY_NAME}-typelib"
     DEPENDS
         "${CMAKE_CURRENT_BINARY_DIR}/${GIR_NAME}-${GIR_VERSION}.typelib"
 )
-
-# end of workaround
 
 add_library(${LIBRARY_NAME} OBJECT ${LIBRARY_VALA_C})
 target_include_directories(${LIBRARY_NAME} PRIVATE ${GRX3_INCLUDEDIR})

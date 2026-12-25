@@ -32,6 +32,8 @@ using GUdev;
  *
  * It uses udev to manage device states and events.
  */
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Devices {
     /**
      * Errors specific to {@link Device}s.

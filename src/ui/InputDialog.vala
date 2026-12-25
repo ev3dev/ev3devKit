@@ -25,6 +25,8 @@
 
 using Grx;
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Ui {
     public class InputDialog : Ev3devKit.Ui.Dialog {
         Label message_label;

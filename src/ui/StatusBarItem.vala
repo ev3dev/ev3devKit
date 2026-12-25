@@ -21,6 +21,8 @@
  * StatusBarItem.vala - Base class for items shown in StatusBar
  */
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Ui {
     /**
      * Represents an item that is displayed in a {@link StatusBar}.
