@@ -261,12 +261,13 @@ namespace Ev3devKit.Ui {
          */
         public void remove (Widget widget) requires (!(widget is Window)) {
             if (_children.index (widget) >= 0) {
-                _children.remove (widget);
-                widget.unref (); // List<G>.remove () does not unref :-/
-                widget.parent = null;
-                widget.has_focus = false;
+                // The list can hold the last reference, and remove () drops it.
+                Widget removed = widget;
+                _children.remove (removed);
+                removed.parent = null;
+                removed.has_focus = false;
                 redraw ();
-                child_removed (widget);
+                child_removed (removed);
             }
         }
 
