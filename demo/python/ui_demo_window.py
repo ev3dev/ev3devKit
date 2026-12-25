@@ -76,9 +76,9 @@ class UiDemoWindow(Ev3devKit.Window):
         menu.add_menu_item(quit_menu_item)
 
         # don't close the window when we press back
-        self.connect('key-pressed', self.do_key_pressed)
+        self.connect('key-pressed', self.on_key_pressed)
 
-    def do_key_pressed(self, window, key_code):
+    def on_key_pressed(self, window, key_code):
         # ignore the backspace key press
         if key_code == Grx.Key.BACK_SPACE:
             GObject.signal_stop_emission_by_name(self, 'key-pressed')
