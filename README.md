@@ -25,15 +25,13 @@ This project uses git and git submodules.
 
 ## Cross-compiling for the EV3
 
-This requires that you have [Docker](https://www.docker.com) installed. (On
-Linux, you will also need to install the `qemu-user-static` package.)
+This requires that you have [Docker](https://www.docker.com) installed.
 
     cd ev3devKit
-    ./docker/setup.sh $ARCH
-    docker exec --tty ev3devkit_$ARCH make install
+    ./docker/setup.sh armel
+    docker exec --tty ev3devkit_armel make install
 
-Substitute `$ARCH` with `armel` for the EV3 or `armhf` for RPi/BeagleBone.
-When the build is completed, copy the files from `build-$ARCH/dist` to your EV3.
+When the build is completed, copy the files from `build-armel/dist` to your EV3.
 
 
 ## Compiling for desktop
