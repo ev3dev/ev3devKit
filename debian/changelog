@@ -1,11 +1,11 @@
-ev3devkit (0.6.2) UNRELEASED; urgency=medium
+ev3devkit (0.6.2) trixie; urgency=medium
 
   * Screen: fix memory error when closing a window that is not referenced
     anywhere else.
   * Add Multi-Arch fields, so that libev3devkit-dev can be installed for
     cross-compiling.
 
- -- David Lechner <david@lechnology.com>  Fri, 25 Dec 2026 12:33:23 -0600
+ -- David Lechner <david@lechnology.com>  Fri, 25 Dec 2026 13:01:17 -0600
 
 ev3devkit (0.6.1) trixie; urgency=medium
 
