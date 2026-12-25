@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project ("ev3devkit" VERSION 0.6.1 LANGUAGES C)
+project ("ev3devkit" VERSION 0.6.2 LANGUAGES C)
 
 include(GNUInstallDirs)
 
