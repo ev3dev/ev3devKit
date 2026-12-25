@@ -57,9 +57,6 @@ namespace Ev3devKit.Ui {
             accept_button.pressed.connect (on_accept_button_pressed);
             button_hbox.add (accept_button);
             value_entry.next_focus_widget_down = accept_button;
-            // next_focus_widget_down holds a weak ref, so we need to unset it
-            // before value_entry is finalized or we get a critical assertation
-            value_entry.weak_ref (release_next_focus_widget_down);
 
             cancel_button = new Button.with_label ("Cancel");
             cancel_button.pressed.connect (on_cancel_button_pressed);
@@ -67,17 +64,9 @@ namespace Ev3devKit.Ui {
             add (content_vbox);
         }
 
-        ~InputDialog () {
-            value_entry.weak_unref (release_next_focus_widget_down);
-        }
-
         public InputDialog (string message, string initial_value = "") {
             message_label.text = message;
             value_entry.text = initial_value;
-        }
-
-        void release_next_focus_widget_down () {
-            value_entry.next_focus_widget_down = null;
         }
 
         void on_accept_button_pressed () {

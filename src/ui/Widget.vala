@@ -454,12 +454,20 @@ namespace Ev3devKit.Ui {
          */
         protected Widget () {
         }
-/*
+
         ~Widget () {
-            debug ("Finalized %s widget %p", get_type ().name (), this);
-            debug ("Widget count %d", --widget_count);
+            // The other widgets can outlive this one, so make sure that they
+            // don't try to notify us after we are gone.
+            if (_next_focus_widget_up != null)
+                _next_focus_widget_up.weak_unref (remove_next_focus_widget_up);
+            if (_next_focus_widget_down != null)
+                _next_focus_widget_down.weak_unref (remove_next_focus_widget_down);
+            if (_next_focus_widget_left != null)
+                _next_focus_widget_left.weak_unref (remove_next_focus_widget_left);
+            if (_next_focus_widget_right != null)
+                _next_focus_widget_right.weak_unref (remove_next_focus_widget_right);
         }
-*/
+
         /* layout functions */
 
         /**
