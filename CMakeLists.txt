@@ -133,7 +133,7 @@ add_definitions (${DEPS_CFLAGS})
 
 find_package (Vala REQUIRED)
 include (ValaVersion)
-ensure_vala_version ("0.24" MINIMUM)
+ensure_vala_version ("0.56" MINIMUM)
 include (ValaPrecompile)
 
 find_package(GirCompiler REQUIRED)

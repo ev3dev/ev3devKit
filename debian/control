@@ -2,15 +2,17 @@ Source: ev3devkit
 Section: embedded
 Priority: optional
 Maintainer: David Lechner <david@lechnology.com>
-Build-Depends: debhelper (>= 12),
+Build-Depends: debhelper-compat (= 13),
     cmake,
+    gir1.2-gobject-2.0-dev,
+    gir1.2-gudev-1.0-dev,
     gobject-introspection,
     libgirepository1.0-dev,
     libgrx-3.0-dev,
     libgudev-1.0-dev,
     netpbm,
-    valac (>= 0.24)
-Standards-Version: 4.5.0
+    valac (>= 0.56)
+Standards-Version: 4.7.2
 Homepage: https://www.ev3dev.org
 Vcs-Git: https://github.com/ev3dev/ev3devKit.git
 Vcs-Browser: https://github.com/ev3dev/ev3devKit
@@ -44,6 +46,7 @@ Architecture: any
 Section: libdevel
 Depends: ${misc:Depends}, libev3devkit-0.5-0 (= ${binary:Version}),
          gir1.2-ev3devkit-0.5 (= ${binary:Version}), libgrx-3.0-dev
+Provides: ${gir:Provides}
 Description: Programming toolkit for ev3dev
  This package contains the development files for ev3devKit.
 

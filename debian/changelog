@@ -10,6 +10,7 @@ ev3devkit (0.6.1) UNRELEASED; urgency=medium
   * Remove Devices and Ui prefixes from the type names in the GObject
     introspection data, for example Ev3devKit.UiLabel is now Ev3devKit.Label.
   * Remove InputCapability.do_not_call_this_method().
+  * Target Debian trixie: debhelper compat 13, Standards-Version 4.7.2.
 
  -- David Lechner <david@lechnology.com>  Fri, 25 Dec 2026 12:00:00 -0600
 

@@ -35,6 +35,7 @@ libev3devkit-0.5.so.0 libev3devkit-0.5-0 #MINVER#
  ev3dev_kit_devices_device_assert_connected@Base 0.5.0
  ev3dev_kit_devices_device_change@Base 0.5.0
  ev3dev_kit_devices_device_construct@Base 0.5.0
+ ev3dev_kit_devices_device_error_get_type@Base 0.6.1
  ev3dev_kit_devices_device_error_quark@Base 0.5.0
  ev3dev_kit_devices_device_get_connected@Base 0.5.0
  ev3dev_kit_devices_device_get_device_name@Base 0.5.0
@@ -377,6 +378,7 @@ libev3devkit-0.5.so.0 libev3devkit-0.5-0 #MINVER#
  ev3dev_kit_ui_screen_draw@Base 0.5.0
  ev3dev_kit_ui_screen_get_active_screen@Base 0.5.0
  ev3dev_kit_ui_screen_get_bg_color@Base 0.5.0
+ ev3dev_kit_ui_screen_get_can_draw@Base 0.5.2
  ev3dev_kit_ui_screen_get_dirty@Base 0.5.0
  ev3dev_kit_ui_screen_get_fg_color@Base 0.5.0
  ev3dev_kit_ui_screen_get_height@Base 0.5.0
@@ -393,6 +395,7 @@ libev3devkit-0.5.so.0 libev3devkit-0.5-0 #MINVER#
  ev3dev_kit_ui_screen_refresh@Base 0.5.0
  ev3dev_kit_ui_screen_set_active_screen@Base 0.5.0
  ev3dev_kit_ui_screen_set_bg_color@Base 0.5.0
+ ev3dev_kit_ui_screen_set_can_draw@Base 0.5.2
  ev3dev_kit_ui_screen_set_dirty@Base 0.5.0
  ev3dev_kit_ui_screen_set_fg_color@Base 0.5.0
  ev3dev_kit_ui_screen_set_mid_color@Base 0.5.0
