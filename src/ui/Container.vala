@@ -328,6 +328,9 @@ namespace Ev3devKit.Ui {
             case WidgetAlign.END:
                 x1 = x2 - width + 1;
                 break;
+            case WidgetAlign.FILL:
+                // already uses all of the available space
+                break;
             }
             switch (child.vertical_align) {
             case WidgetAlign.START:
@@ -339,6 +342,9 @@ namespace Ev3devKit.Ui {
                 break;
             case WidgetAlign.END:
                 y1 = y2 - height + 1;
+                break;
+            case WidgetAlign.FILL:
+                // already uses all of the available space
                 break;
             }
             child.set_bounds (x1, y1, x2, y2);

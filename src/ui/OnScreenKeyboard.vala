@@ -308,7 +308,7 @@ namespace Ev3devKit.Ui {
                 padding = 0,
                 padding_bottom = 2
             };
-            (button.child as Label).font = Fonts.get_small ();
+            ((Label) button.child).font = Fonts.get_small ();
             var id = button.pressed.connect (() => {
                 set_keyboard (keyboard);
             });
@@ -323,10 +323,10 @@ namespace Ev3devKit.Ui {
                 border = 0,
                 border_radius = 0
             };
-            (button.child as Label).font = Fonts.get_small ();
+            ((Label) button.child).font = Fonts.get_small ();
             var id = button.pressed.connect (() => {
                 text_entry.insert = !text_entry.insert;
-                (button.child as Label).text = text_entry.insert ? "INS" : "OVR";
+                ((Label) button.child).text = text_entry.insert ? "INS" : "OVR";
             });
             // break reference cycle cause by lambda (see before_finalize method)
             unref ();
@@ -338,7 +338,7 @@ namespace Ev3devKit.Ui {
             var button = new Button.with_label ("OK") {
                 border_radius = 0
             };
-            (button.child as Label).font = Fonts.get_small ();
+            ((Label) button.child).font = Fonts.get_small ();
             button.pressed.connect (() => {
                 // trim trailing space
                 if (text[text.length - 1] == ' ')
@@ -353,7 +353,7 @@ namespace Ev3devKit.Ui {
             var button = new Button.with_label ("Cancel") {
                 border_radius = 0
             };
-            (button.child as Label).font = Fonts.get_small ();
+            ((Label) button.child).font = Fonts.get_small ();
             button.pressed.connect (() => {
                 canceled ();
                 close ();

@@ -207,13 +207,13 @@ add_library(${LIBRARY_NAME} OBJECT ${LIBRARY_VALA_C})
 target_include_directories(${LIBRARY_NAME} PRIVATE ${GRX3_INCLUDEDIR})
 set_target_properties(${LIBRARY_NAME} PROPERTIES POSITION_INDEPENDENT_CODE 1)
 add_library(${LIBRARY_NAME}-shared SHARED $<TARGET_OBJECTS:${LIBRARY_NAME}>)
-target_link_libraries(${LIBRARY_NAME}-shared ${DEPS_LIBRARIES} ${GRX3_SHARED_LIB})
+target_link_libraries(${LIBRARY_NAME}-shared ${DEPS_LIBRARIES} ${GRX3_SHARED_LIB} m)
 set_target_properties(${LIBRARY_NAME}-shared PROPERTIES
     VERSION "${VERSION}"
     SOVERSION "${SOVERSION}"
     OUTPUT_NAME ${LIBRARY_NAME})
 add_library(${LIBRARY_NAME}-static STATIC $<TARGET_OBJECTS:${LIBRARY_NAME}>)
-target_link_libraries(${LIBRARY_NAME}-static ${DEPS_LIBRARIES} ${GRX3_STATIC_LIB})
+target_link_libraries(${LIBRARY_NAME}-static ${DEPS_LIBRARIES} ${GRX3_STATIC_LIB} m)
 set_target_properties(${LIBRARY_NAME}-static PROPERTIES
     OUTPUT_NAME ${LIBRARY_NAME})
 add_dependencies(${LIBRARY_NAME} ev3devkit_data)
