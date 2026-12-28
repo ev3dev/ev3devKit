@@ -33,13 +33,27 @@ namespace Ev3devKit.Ui.Fonts {
     Font small_font;
     Font big_font;
 
+    // Finding a font with fontconfig takes long on the EV3. So load the file directly if
+    // the screen has the resolution of the EV3 screen. The search is only needed for
+    // other screens or if the file is missing.
+    Font load (int size, string ev3_file) throws GLib.Error {
+        if (get_dpi () == 119) {
+            try {
+                return Font.load_from_file ("/usr/share/fonts/X11/" + ev3_file);
+            } catch (GLib.Error err) {
+                warning ("%s: %s", ev3_file, err.message);
+            }
+        }
+        return Font.load ("Adobe Helvetica", size);
+    }
+
     /**
      * Gets the default font.
      */
     public unowned Font get_default () {
         if (default_font == null) {
             try {
-                default_font = Font.load ("fixed sans", 8);
+                default_font = load (8, "100dpi/helvR10.pcf.gz");
             } catch (GLib.Error err) {
                 critical ("%s", err.message);
             }
@@ -53,7 +67,7 @@ namespace Ev3devKit.Ui.Fonts {
     public unowned Font get_small () {
         if (small_font == null) {
             try {
-                small_font = Font.load ("fixed sans", 6);
+                small_font = load (6, "75dpi/helvR10.pcf.gz");
             } catch (GLib.Error err) {
                 critical ("%s", err.message);
             }
@@ -67,7 +81,7 @@ namespace Ev3devKit.Ui.Fonts {
     public unowned Font get_big () {
         if (big_font == null) {
             try {
-                big_font = Font.load ("fixed sans", 10);
+                big_font = load (10, "100dpi/helvR12.pcf.gz");
             } catch (GLib.Error err) {
                 critical ("%s", err.message);
             }
