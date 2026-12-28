@@ -161,7 +161,7 @@ add_custom_command (
     OUTPUT
         "${CMAKE_CURRENT_BINARY_DIR}/${GIR_NAME}-${GIR_VERSION}.typelib"
     COMMAND
-        ${G_IR_COMPILER_EXECUTABLE}
+        ${G_IR_COMPILER_EXE}
     ARGS
         "${CMAKE_CURRENT_BINARY_DIR}/${GIR_NAME}-${GIR_VERSION}.gir"
         "--shared-library=$<TARGET_SONAME_FILE_NAME:${LIBRARY_NAME}-shared>"
@@ -279,10 +279,10 @@ if (EV3DEVKIT_BUILD_DEMO)
 
 endif (EV3DEVKIT_BUILD_DEMO)
 
-find_package (Valadoc)
-if (VALADOC_FOUND)
-    include (ValadocGenerate)
-    generate_valadoc (
+find_package (ValaDoc)
+if (VALADOC_EXE)
+    add_valadoc (doc-vala
+    SOURCE_FILES
         ${LIBRARY_SOURCE_FILES}
         bindings/glib-extra.vapi
     PACKAGE_NAME
@@ -295,8 +295,8 @@ if (VALADOC_FOUND)
     PACKAGES
         ${COMMON_PACKAGES}
     )
-    add_custom_target (doc ALL DEPENDS valadoc)
-endif (VALADOC_FOUND)
+    add_custom_target (doc ALL DEPENDS doc-vala)
+endif (VALADOC_EXE)
 
 # exports for locally including this proejct in another cmake project
 
