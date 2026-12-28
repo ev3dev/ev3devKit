@@ -74,9 +74,8 @@ namespace Ev3devKit.Devices {
             try {
                 // first try looking in device-tree
                 string model;
-                size_t length;
-                var io_channel = new IOChannel.file ("/proc/device-tree/model", "r");
-                io_channel.read_to_end (out model, out length);
+                // The file ends with a null character. IOChannel fails because of it.
+                FileUtils.get_contents ("/proc/device-tree/model", out model);
                 _model = model.strip ();
             } catch {
                 // if device-tree doesn't work, go for cpuinfo
