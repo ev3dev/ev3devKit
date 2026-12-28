@@ -292,8 +292,11 @@ namespace Ev3devKit.Ui {
         Button create_char_button (char c) {
             var button = new Button.with_label (c.to_string ()) {
                 border = 0,
-                border_radius = 0
+                border_radius = 0,
+                padding = 0,
+                padding_bottom = 4 // room for the lower part of g, j, p, q and y
             };
+            ((Label) button.child).font = Fonts.get_small ();
             var id = button.pressed.connect (() => {
                 set_char (c);
             });
