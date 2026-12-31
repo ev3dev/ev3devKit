@@ -177,6 +177,8 @@ namespace Ev3devKit.Ui {
                 on_screen_keyboard.text = text;
                 on_screen_keyboard.accepted.connect (commit_editing);
                 on_screen_keyboard.canceled.connect (cancel_editing);
+                // The keyboard is a separate window, so it does not close by itself
+                window.closed.connect (on_window_closed);
                 on_screen_keyboard.show ();
             }
         }
@@ -193,6 +195,7 @@ namespace Ev3devKit.Ui {
             if (_use_on_screen_keyboard) {
                 text = on_screen_keyboard.text;
                 on_screen_keyboard = null;
+                window.closed.disconnect (on_window_closed);
             }
         }
 
@@ -208,8 +211,19 @@ namespace Ev3devKit.Ui {
                 return;
             editing = false;
             text = save_text;
-            if (_use_on_screen_keyboard)
+            if (_use_on_screen_keyboard) {
                 on_screen_keyboard = null;
+                window.closed.disconnect (on_window_closed);
+            }
+        }
+
+        /**
+         * Closes the on-screen keyboard if the program closes the window.
+         */
+        void on_window_closed () {
+            var keyboard = on_screen_keyboard;
+            cancel_editing ();
+            keyboard.close ();
         }
 
         /**
