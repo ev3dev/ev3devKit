@@ -69,8 +69,9 @@ namespace Ev3devKit.Ui {
             this (new Label (text) {
                 margin_left = 3,
                 margin_right = 3,
-                 // hack for default font
-                padding_top = font == null ? -2 : 0,
+                // keep buttons small if they have the default font
+                padding_top = font == null ? -1 : 0,
+                padding_bottom = font == null ? -1 : 0,
                 font = font ?? Fonts.get_default ()
             });
         }

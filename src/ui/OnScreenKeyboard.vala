@@ -294,7 +294,7 @@ namespace Ev3devKit.Ui {
                 border = 0,
                 border_radius = 0,
                 padding = 0,
-                padding_bottom = 4 // room for the lower part of g, j, p, q and y
+                padding_bottom = 2 // keep g, p, q and y away from the border
             };
             ((Label) button.child).font = Fonts.get_small ();
             var id = button.pressed.connect (() => {
@@ -310,8 +310,7 @@ namespace Ev3devKit.Ui {
             var button = new Button.with_label (label) {
                 border = 0,
                 border_radius = 0,
-                padding = 0,
-                padding_bottom = 2
+                padding = 0
             };
             ((Label) button.child).font = Fonts.get_small ();
             var id = button.pressed.connect (() => {
